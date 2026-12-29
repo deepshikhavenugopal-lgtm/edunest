@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduNest — Less chaos. More progress.</title>
+  <style>
+    :root {
+      --purple: #6C4CF1;
+      --purple-dark: #5536D6;
+      --ink: #1B1E2B;
+      --muted: #5E6378;
+      --line: #E6E4F0;
+      --lav: #F4F1FF;
+      --lav-2: #EBE6FF;
+      --green: #22A06B;
+      --amber: #F59E0B;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(27, 30, 43, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; }
+    p { margin: 0; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px;
+      font-weight: 600; font-size: 15px; border: 1px solid transparent;
+      cursor: pointer; transition: background .2s, transform .2s, border-color .2s;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--purple); color: #fff; }
+    .btn-primary:hover { background: var(--purple-dark); transform: translateY(-1px); }
+    .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--purple); color: var(--purple); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+    .link-btn {
+      background: none; border: none; color: var(--purple); font-weight: 600;
+      font-size: 13px; cursor: pointer; padding: 0; font-family: inherit;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--purple), #9B7CFF);
+      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 16px;
+      box-shadow: 0 6px 16px rgba(108, 76, 241, 0.35);
+    }
+    .nav { display: flex; gap: 28px; font-size: 14px; color: var(--muted); font-weight: 500; }
+    .nav a:hover { color: var(--ink); }
+    .header-actions { display: flex; align-items: center; gap: 14px; }
+    .header-actions .login { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .header-actions .login:hover { color: var(--ink); }
+    .menu-toggle {
+      display: none; background: none; border: 1px solid var(--line); border-radius: 8px;
+      padding: 6px 10px; font-size: 18px; cursor: pointer; color: var(--ink);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 80px 0 72px; background: radial-gradient(900px 420px at 80% -10%, var(--lav-2), transparent 70%); }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--lav); color: var(--purple);
+      font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .hero h1 { font-size: 56px; font-weight: 800; margin: 20px 0 18px; }
+    .hero h1 span { color: var(--purple); }
+    .hero .lead { font-size: 18px; color: var(--muted); max-width: 460px; }
+    .hero-cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+    .hero-note { font-size: 13px; color: var(--muted); margin-top: 16px; }
+
+    /* ---------- Browser mockup (hero illustration) ---------- */
+    .browser {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .browser-chrome {
+      display: flex; align-items: center; gap: 14px; padding: 12px 16px;
+      border-bottom: 1px solid var(--line); background: #FAFAFD;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; background: #D9D7E4; }
+    .dots span:nth-child(1) { background: #FF6B6B; }
+    .dots span:nth-child(2) { background: #FFC24B; }
+    .dots span:nth-child(3) { background: #38C172; }
+    .url-bar {
+      flex: 1; max-width: 340px; margin: 0 auto; background: #fff;
+      border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px;
+      font-size: 12px; color: var(--muted); text-align: center;
+    }
+    .browser-body { padding: 20px; background: var(--lav); }
+    .mini-top { display: flex; justify-content: space-between; align-items: center; background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .mini-top h4 { font-size: 15px; }
+    .mini-top small { color: var(--muted); font-size: 12px; }
+    .mini-pill { font-size: 12px; font-weight: 600; color: var(--purple); background: var(--lav); padding: 4px 10px; border-radius: 999px; }
+    .mini-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; border: 1px solid var(--line); }
+    .card h5 { margin: 0 0 10px; font-size: 13px; font-weight: 700; }
+    .task { display: flex; align-items: center; gap: 10px; font-size: 12.5px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+    .task:last-child { border-bottom: none; }
+    .check { width: 14px; height: 14px; border: 1.5px solid #C7C3DC; border-radius: 4px; flex-shrink: 0; }
+    .check.done { background: var(--purple); border-color: var(--purple); }
+    .tag { margin-left: auto; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--lav); color: var(--purple); font-weight: 600; white-space: nowrap; }
+    .tag.warn { background: #FFF4DE; color: #B7791F; }
+    .bar-row { font-size: 12px; margin-bottom: 10px; }
+    .bar-row .meta { display: flex; justify-content: space-between; margin-bottom: 4px; color: var(--muted); }
+    .bar { height: 6px; background: #EEECF7; border-radius: 999px; overflow: hidden; }
+    .bar > i { display: block; height: 100%; background: var(--purple); border-radius: 999px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .stat { background: #fff; border-radius: 12px; padding: 12px; border: 1px solid var(--line); }
+    .stat small { color: var(--muted); font-size: 11px; }
+    .stat strong { display: block; font-size: 20px; margin-top: 2px; }
+    .floating-pill {
+      position: absolute; top: -14px; right: -18px;
+      background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow);
+      border-radius: 14px; padding: 10px 14px; display: flex; gap: 10px; align-items: center;
+      font-size: 12px; font-weight: 600;
+    }
+    .floating-pill .dot { width: 26px; height: 26px; border-radius: 8px; background: #E7F8EF; display: grid; place-items: center; color: var(--green); }
+    .hero-visual { position: relative; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 96px 0; }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--purple); background: var(--lav);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 56px; }
+    .section-head h2 { font-size: 40px; font-weight: 800; }
+    .section-head p { margin-top: 16px; color: var(--muted); font-size: 17px; }
+
+    /* ---------- Features ---------- */
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .feature {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px; transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .feature:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #D8D2F5; }
+    .icon {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--lav);
+      color: var(--purple); display: grid; place-items: center; font-size: 20px; margin-bottom: 20px; font-weight: 700;
+    }
+    .feature h3 { font-size: 19px; margin-bottom: 10px; }
+    .feature p { color: var(--muted); font-size: 15px; }
+    .open-link { display: inline-block; margin-top: 14px; color: var(--purple); font-weight: 600; font-size: 14px; }
+    .clickable { cursor: pointer; }
+    .clickable:focus-visible, .feature-action:focus-visible { outline: 3px solid rgba(108, 76, 241, 0.35); outline-offset: 2px; }
+
+    /* ---------- Dashboard preview ---------- */
+    .preview { background: #FAFAFD; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .app {
+      display: grid; grid-template-columns: 240px 1fr; min-height: 640px;
+      background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .sidebar { border-right: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; background: #FBFBFE; }
+    .workspace { display: flex; align-items: center; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+    .workspace .brand-mark { width: 32px; height: 32px; font-size: 14px; }
+    .workspace strong { display: block; font-size: 14px; }
+    .workspace small { color: var(--muted); font-size: 12px; }
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; font-size: 14px; color: var(--muted); font-weight: 500; }
+    .nav-item:hover { background: #F1EEFB; color: var(--ink); }
+    .nav-item.active { background: var(--lav); color: var(--purple); font-weight: 600; }
+    .nav-item .count { margin-left: auto; font-size: 11px; background: #fff; border: 1px solid var(--line); padding: 1px 7px; border-radius: 999px; }
+    .profile { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 16px 8px 0; border-top: 1px solid var(--line); border-radius: 10px; }
+    .profile:hover { background: #F1EEFB; }
+    .avatar {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--lav-2); color: var(--purple);
+      display: grid; place-items: center; font-weight: 700; font-size: 13px; flex-shrink: 0;
+    }
+    .profile strong { display: block; font-size: 13px; }
+    .profile small { color: var(--muted); font-size: 11px; }
+    .main { padding: 24px 28px; min-width: 0; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .topbar h3 { font-size: 22px; }
+    .topbar p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .topbar-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    input.search {
+      font: inherit; font-size: 13px; color: var(--ink); background: #fff;
+      border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; min-width: 200px; outline: none;
+    }
+    input.search:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(108, 76, 241, 0.18); }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .metric { border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .metric small { color: var(--muted); font-size: 12px; }
+    .metric strong { display: block; font-size: 26px; margin-top: 6px; }
+    .widgets { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+    .widget { border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .widget h4 { margin: 0 0 14px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .widget h4 small { color: var(--purple); font-size: 12px; font-weight: 600; }
+    .widget .projects { grid-template-columns: 1fr; }
+    .widget .notes { grid-template-columns: 1fr; }
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .project { border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+    .project b { font-size: 13px; display: block; margin-bottom: 4px; }
+    .project small { font-size: 11px; color: var(--muted); }
+    .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .note { border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 12px; }
+    .note small { color: var(--purple); font-weight: 600; font-size: 11px; display: block; }
+    .note b { display: block; margin: 4px 0; font-size: 13px; }
+    .note span { color: var(--muted); font-size: 11px; }
+    .deadline { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+    .deadline:last-child { border-bottom: none; }
+    .deadline small { display: block; color: var(--muted); font-size: 11px; }
+    .slot { display: flex; gap: 12px; font-size: 13px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+    .slot:last-child { border-bottom: none; }
+    .slot time { color: var(--muted); font-size: 12px; min-width: 70px; }
+    .perf-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; color: var(--muted); }
+    .task label, label.task { cursor: pointer; }
+    .task-check input { width: 16px; height: 16px; accent-color: var(--purple); cursor: pointer; margin: 0; }
+    .empty-hint { grid-column: 1 / -1; color: var(--muted); font-size: 13px; padding: 8px 0; }
+
+    /* ---------- Benefits ---------- */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .split h2 { font-size: 40px; font-weight: 800; margin-bottom: 18px; }
+    .split > div > p { color: var(--muted); font-size: 17px; }
+    .benefit-list { display: flex; flex-direction: column; gap: 20px; }
+    .benefit { display: flex; gap: 16px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+    .benefit .icon { margin: 0; flex-shrink: 0; }
+    .benefit h3 { font-size: 18px; margin-bottom: 6px; }
+    .benefit p { color: var(--muted); font-size: 15px; }
+    .connected {
+      margin-top: 28px; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 18px; background: var(--lav); display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .connected div { background: #fff; border-radius: 10px; padding: 12px; font-size: 13px; }
+    .connected small { color: var(--muted); display: block; font-size: 11px; }
+
+    /* ---------- How it works ---------- */
+    .steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .steps::before {
+      content: ""; position: absolute; top: 47px; left: 16%; right: 16%; height: 2px;
+      background: repeating-linear-gradient(90deg, var(--purple) 0 8px, transparent 8px 16px); opacity: .35;
+    }
+    .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; position: relative; }
+    .step-num {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--purple); color: #fff;
+      display: grid; place-items: center; font-weight: 800; margin-bottom: 20px;
+    }
+    .step h3 { font-size: 19px; margin-bottom: 10px; }
+    .step p { color: var(--muted); font-size: 15px; }
+
+    /* ---------- Testimonials ---------- */
+    .testimonials { background: #FAFAFD; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .quote { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; margin: 0; }
+    .stars { color: var(--amber); letter-spacing: 3px; font-size: 15px; margin-bottom: 14px; }
+    .quote blockquote { margin: 0 0 22px; color: var(--ink); font-size: 15px; flex: 1; }
+    .quote-author { display: flex; align-items: center; gap: 12px; }
+    .quote-author .avatar { width: 40px; height: 40px; }
+    .quote-author strong { display: block; font-size: 14px; }
+    .quote-author small { color: var(--muted); font-size: 12px; }
+
+    /* ---------- Final CTA + form ---------- */
+    .cta-wrap {
+      background: linear-gradient(135deg, var(--lav) 0%, #fff 70%);
+      border: 1px solid var(--line); border-radius: 24px;
+      padding: 72px 56px; text-align: center;
+    }
+    .cta-wrap h2 { font-size: 40px; font-weight: 800; margin-bottom: 16px; }
+    .cta-wrap > p { color: var(--muted); font-size: 17px; max-width: 620px; margin: 0 auto 36px; }
+    .signup-form {
+      max-width: 820px; margin: 0 auto; display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto; gap: 12px; align-items: end; text-align: left;
+    }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+    .field input {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #D6D2E8;
+      font: inherit; font-size: 15px; background: #fff; color: var(--ink);
+    }
+    .field input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(108, 76, 241, 0.18); }
+    .field .err { display: none; color: #DC2626; font-size: 12px; margin-top: 4px; }
+    .field.invalid input { border-color: #DC2626; }
+    .field.invalid .err { display: block; }
+    .signup-form .btn { height: 48px; white-space: nowrap; }
+    .form-status { margin-top: 18px; font-size: 14px; min-height: 22px; }
+    .form-status.ok { color: var(--green); font-weight: 600; }
+    .form-status.bad { color: #DC2626; font-weight: 600; }
+    .cta-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+    /* ---------- Footer ---------- */
+    .site-footer { background: var(--ink); color: #C9CCDB; padding: 72px 0 32px; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+    .site-footer .brand { color: #fff; }
+    .site-footer .brand-mark { background: var(--purple); box-shadow: none; }
+    .footer-tag { margin-top: 14px; color: #fff; font-weight: 600; }
+    .footer-about { margin-top: 10px; font-size: 14px; color: #9EA3B8; max-width: 320px; }
+    .footer-col h4 { color: #fff; font-size: 14px; margin: 0 0 16px; }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { font-size: 14px; color: #B3B8CC; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom {
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid #2D3144;
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #8E93A8;
+    }
+
+    /* ---------- Feature panels (modal) ---------- */
+    .modal {
+      position: fixed; inset: 0; background: rgba(27, 30, 43, 0.5);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 18px; width: 100%; max-width: 580px;
+      max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: var(--shadow);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-head h3 { font-size: 20px; }
+    .modal-close { background: none; border: none; font-size: 28px; line-height: 1; cursor: pointer; color: var(--muted); }
+    .modal-close:hover { color: var(--ink); }
+    .panel-form { display: flex; flex-direction: column; gap: 10px; }
+    .panel-form input, .panel-form textarea, .panel-form select {
+      width: 100%; padding: 11px 13px; border: 1px solid #D6D2E8; border-radius: 10px;
+      font: inherit; font-size: 15px; color: var(--ink); background: #fff;
+    }
+    .panel-form input:focus, .panel-form textarea:focus, .panel-form select:focus {
+      outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(108, 76, 241, 0.18);
+    }
+    .panel-form textarea { resize: vertical; }
+    .panel-form-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .note-msg { font-size: 13px; color: #DC2626; min-height: 18px; }
+    .note-info { font-size: 12px; color: var(--muted); margin-top: 14px; min-height: 16px; }
+    .panel-sub { margin-top: 18px; color: var(--muted); font-size: 14px; }
+    .notes-list { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .notes-empty { color: var(--muted); font-size: 14px; text-align: center; padding: 12px; }
+    .note-item { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #FBFBFE; }
+    .note-head { display: flex; align-items: center; gap: 10px; }
+    .note-head strong { font-size: 14px; }
+    .note-head small { color: var(--muted); font-size: 12px; margin-left: auto; }
+    .note-item p { margin: 8px 0 0; font-size: 14px; white-space: pre-wrap; }
+    .note-del { background: none; border: none; color: #DC2626; cursor: pointer; font-size: 12px; font-weight: 600; font-family: inherit; }
+    .list-item {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+      border: 1px solid var(--line); border-radius: 12px; background: #FBFBFE; flex-wrap: wrap;
+    }
+    .list-item .grow { flex: 1; min-width: 0; font-size: 14px; }
+    .list-item .meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .done-text strong { text-decoration: line-through; color: var(--muted); }
+    .mini-btn {
+      border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 11px;
+      cursor: pointer; font-size: 14px; font-family: inherit;
+    }
+    .mini-btn:hover { border-color: var(--purple); color: var(--purple); }
+    .day-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--purple); margin-top: 10px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1080px) {
+      .container { padding: 0 24px; }
+      .hero-grid, .split { grid-template-columns: 1fr; gap: 40px; }
+      .hero h1 { font-size: 46px; }
+      .app { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--line); }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .widgets { grid-template-columns: 1fr; }
+      .features-grid, .quotes, .steps { grid-template-columns: repeat(2, 1fr); }
+      .steps::before { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .signup-form { grid-template-columns: 1fr 1fr; }
+      .signup-form .btn { grid-column: 1 / -1; justify-content: center; }
+    }
+    @media (max-width: 760px) {
+      .nav {
+        display: none; position: absolute; top: 64px; left: 0; right: 0;
+        flex-direction: column; gap: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 8px 24px;
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .menu-toggle { display: block; }
+      .header-actions .login { display: none; }
+      .section-head h2, .split h2, .cta-wrap h2 { font-size: 30px; }
+      .hero { padding: 48px 0; }
+      .hero h1 { font-size: 38px; }
+      section { padding: 64px 0; }
+      .features-grid, .quotes, .steps { grid-template-columns: 1fr; }
+      .connected { grid-template-columns: 1fr; }
+      .cta-wrap { padding: 48px 22px; }
+      .signup-form { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .metric strong { font-size: 22px; }
+      .mini-grid { grid-template-columns: 1fr; }
+      .floating-pill { display: none; }
+      .main { padding: 18px; }
+      input.search { min-width: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">E</span>
+        <span>EduNest</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#top">Home</a>
+        <a href="#features">Features</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#about">About Us</a>
+        <a href="#how-it-works">How It Works</a>
+      </nav>
+      <div class="header-actions">
+        <a href="#signup" class="login">Log In</a>
+        <a href="#signup" class="btn btn-primary">Sign Up</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Built for college students</span>
+          <h1>Less chaos.<br /><span>More progress.</span></h1>
+          <p class="lead">Classes, deadlines, projects and notes, all in one calm space. Know what's next and stay on top of your academic life.</p>
+          <div class="hero-cta">
+            <a href="#signup" class="btn btn-primary">Get Started &rarr;</a>
+            <a href="#features" class="btn btn-ghost">Explore Features</a>
+          </div>
+          <p class="hero-note">No credit card required. Set up in minutes.</p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="browser">
+            <div class="browser-chrome">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="url-bar">app.edunest.com/dashboard</div>
+            </div>
+            <div class="browser-body">
+              <div class="mini-top">
+                <div>
+                  <h4>Good morning</h4>
+                  <small>Your academic life, at a glance</small>
+                </div>
+                <span class="mini-pill">Stay on track</span>
+              </div>
+              <div class="mini-grid">
+                <div class="card">
+                  <h5>Today's Tasks</h5>
+                  <div class="task"><span class="check done"></span>Submit lab report<span class="tag">CS 301</span></div>
+                  <div class="task"><span class="check"></span>Review Raft notes<span class="tag">CS 301</span></div>
+                  <div class="task"><span class="check"></span>Problem set 4<span class="tag warn">Due soon</span></div>
+                </div>
+                <div class="card">
+                  <h5>Academic Performance</h5>
+                  <div class="bar-row"><div class="meta"><span>Algorithms</span><span>86%</span></div><div class="bar"><i style="width:86%"></i></div></div>
+                  <div class="bar-row"><div class="meta"><span>Linear Algebra</span><span>78%</span></div><div class="bar"><i style="width:78%"></i></div></div>
+                  <div class="bar-row"><div class="meta"><span>Systems</span><span>91%</span></div><div class="bar"><i style="width:91%"></i></div></div>
+                </div>
+              </div>
+              <div class="stats">
+                <div class="stat"><small>Average grade</small><strong>84%</strong></div>
+                <div class="stat"><small>Tasks Completed</small><strong>18/22</strong></div>
+                <div class="stat"><small>Active Projects</small><strong>3</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-pill">
+            <span class="dot">&#10003;</span>
+            <span>Assignment saved<br /><small style="color:var(--muted);font-weight:500">Synced just now</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Features</span>
+          <h2>One place for everything your student life throws at you.</h2>
+          <p>Stop juggling apps. EduNest brings your timetable, tasks, projects and notes into one view.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature feature-action clickable" data-open="grades" role="button" tabindex="0">
+            <div class="icon">&#9641;</div>
+            <h3>Academic Performance</h3>
+            <p>Keep track of your marks, grades and academic progress. Understand where you stand and see how far you've come.</p>
+            <span class="open-link">Track my grades &rarr;</span>
+          </article>
+          <article class="feature feature-action clickable" data-open="timetable" role="button" tabindex="0">
+            <div class="icon">&#9201;</div>
+            <h3>Smart Timetable</h3>
+            <p>Organise your classes and daily schedule. Know what's next without having to search through your notes.</p>
+            <span class="open-link">Build my timetable &rarr;</span>
+          </article>
+          <article class="feature feature-action clickable" data-open="tasks" role="button" tabindex="0">
+            <div class="icon">&#10003;</div>
+            <h3>Task &amp; Deadline Manager</h3>
+            <p>Keep assignments, submissions and important deadlines in check. Never lose track of what needs to be done.</p>
+            <span class="open-link">Manage tasks &rarr;</span>
+          </article>
+          <article class="feature feature-action clickable" data-open="projects" role="button" tabindex="0">
+            <div class="icon">&#9638;</div>
+            <h3>Project Tracker</h3>
+            <p>Manage your academic projects, track progress and keep all your project-related information organised.</p>
+            <span class="open-link">Track projects &rarr;</span>
+          </article>
+          <article class="feature feature-action clickable" data-open="notes" role="button" tabindex="0">
+            <div class="icon">&#9998;</div>
+            <h3>Digital Notes</h3>
+            <p>Store your study notes in one accessible space. Keep important information organised by subject.</p>
+            <span class="open-link">Open my notes &rarr;</span>
+          </article>
+          <article class="feature feature-action clickable" data-open="dashboard" role="button" tabindex="0">
+            <div class="icon">&#9673;</div>
+            <h3>Personal Dashboard</h3>
+            <p>Get a quick overview of your academic life, including tasks, deadlines, schedules and progress.</p>
+            <span class="open-link">See my dashboard &rarr;</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DASHBOARD PREVIEW (WORKING) ============ -->
+    <section class="preview" id="dashboard">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">A peek inside</span>
+          <h2>Your entire academic life, at a glance.</h2>
+          <p>A single dashboard for classes, deadlines, projects and notes, so you always know what to do next.</p>
+        </div>
+
+        <div class="app">
+          <aside class="sidebar">
+            <div class="workspace">
+              <span class="brand-mark">E</span>
+              <div>
+                <strong>EduNest</strong>
+                <small>Your workspace</small>
+              </div>
+            </div>
+            <nav class="nav-list">
+              <div class="nav-item active clickable" data-open="dashboard" role="button" tabindex="0">&#9638; Overview</div>
+              <div class="nav-item clickable" data-open="timetable" role="button" tabindex="0">&#9201; Timetable</div>
+              <div class="nav-item clickable" data-open="tasks" role="button" tabindex="0">&#10003; Tasks <span class="count" id="navTasks">0</span></div>
+              <div class="nav-item clickable" data-open="projects" role="button" tabindex="0">&#9673; Projects</div>
+              <div class="nav-item clickable" data-open="notes" role="button" tabindex="0">&#9998; Notes <span class="count" id="navNotes">0</span></div>
+              <div class="nav-item clickable" data-open="profile" role="button" tabindex="0">&#9881; Settings</div>
+            </nav>
+            <div class="profile clickable" data-open="profile" role="button" tabindex="0">
+              <div class="avatar" id="profileAvatar">S</div>
+              <div>
+                <strong id="profileName">Your name</strong>
+                <small id="profileMajor">Add your major</small>
+              </div>
+            </div>
+          </aside>
+
+          <div class="main">
+            <div class="topbar">
+              <div>
+                <h3>Academic Overview</h3>
+                <p id="topSub"></p>
+              </div>
+              <div class="topbar-actions">
+                <input type="search" class="search" id="globalSearch" placeholder="Search tasks, notes..." aria-label="Search tasks and notes" />
+                <button type="button" class="btn btn-primary" style="padding:9px 14px;font-size:13px;" data-open="tasks">+ New Task</button>
+              </div>
+            </div>
+
+            <div class="metrics">
+              <div class="metric"><small>Average grade</small><strong id="mAvg">&mdash;</strong></div>
+              <div class="metric"><small>Tasks Completed</small><strong id="mTasks">0/0</strong></div>
+              <div class="metric"><small>Active Projects</small><strong id="mProjects">0</strong></div>
+              <div class="metric"><small>Notes Organised</small><strong id="mNotes">0</strong></div>
+            </div>
+
+            <div class="widgets">
+              <div>
+                <div class="widget">
+                  <h4>Academic Performance <button type="button" class="link-btn" data-open="grades">Manage</button></h4>
+                  <div id="wGrades"></div>
+                </div>
+                <div class="widget">
+                  <h4>Active Projects <button type="button" class="link-btn" data-open="projects">Manage</button></h4>
+                  <div class="projects" id="wProjects"></div>
+                </div>
+                <div class="widget">
+                  <h4>Recent Notes <button type="button" class="link-btn" data-open="notes">Open</button></h4>
+                  <div class="notes" id="wNotes"></div>
+                </div>
+              </div>
+              <div>
+                <div class="widget">
+                  <h4>Today's Timetable <small id="todayLabel"></small></h4>
+                  <div id="wToday"></div>
+                </div>
+                <div class="widget">
+                  <h4>Upcoming Deadlines <button type="button" class="link-btn" data-open="tasks">View all</button></h4>
+                  <div id="wDeadlines"></div>
+                </div>
+                <div class="widget">
+                  <h4>Quick Tasks <button type="button" class="link-btn" data-open="tasks">View all</button></h4>
+                  <div id="wQuick"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENEFITS ============ -->
+    <section id="about">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Why EduNest</span>
+          <h2>Because your focus should be on learning, not organising.</h2>
+          <p>Being a student is already a lot of work. Managing multiple subjects, deadlines and projects shouldn't make it harder. EduNest gives you a dedicated space to organise your academic responsibilities.</p>
+          <div class="connected">
+            <div><small>Connected academic life</small>Timetable synced</div>
+            <div><small>Deadlines</small>Reminders on</div>
+            <div><small>Projects</small>Milestones tracked</div>
+            <div><small>Notes</small>Organised by subject</div>
+          </div>
+        </div>
+        <div class="benefit-list">
+          <article class="benefit">
+            <div class="icon">&#9638;</div>
+            <div>
+              <h3>Everything in one place</h3>
+              <p>Classes, tasks, projects and notes live together, so you stop switching between apps.</p>
+            </div>
+          </article>
+          <article class="benefit">
+            <div class="icon">&#10003;</div>
+            <div>
+              <h3>Simple to use</h3>
+              <p>A clean, uncluttered interface means you spend less time managing and more time studying.</p>
+            </div>
+          </article>
+          <article class="benefit">
+            <div class="icon">&#9733;</div>
+            <div>
+              <h3>Built around your goals</h3>
+              <p>See your progress over time and stay motivated as you work towards your academic targets.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="how-it-works" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">How it works</span>
+          <h2>Three simple steps to a more organised student life.</h2>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">01</div>
+            <h3>Create your account</h3>
+            <p>Sign up and set up your personal EduNest workspace in just a few moments.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">02</div>
+            <h3>Add your academic details</h3>
+            <p>Set up your timetable, add subjects, organise notes, create tasks and enter your upcoming deadlines.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">03</div>
+            <h3>Stay organised and track progress</h3>
+            <p>Use your dashboard to manage your daily responsibilities and keep track of your academic journey.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Student stories</span>
+          <h2>A little more organised. A lot more confident.</h2>
+        </div>
+        <div class="quotes">
+          <figure class="quote">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;I used to juggle three different apps for my class schedule, notes, and lab deadlines. EduNest put everything in one calm view so I never miss a submission.&rdquo;</blockquote>
+            <figcaption class="quote-author">
+              <div class="avatar">AM</div>
+              <div><strong>Alex Morgan</strong><small>Computer Science, Year 2</small></div>
+            </figcaption>
+          </figure>
+          <figure class="quote">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;Tracking my grades alongside weekly project milestones keeps me grounded. It feels light, fast, and genuinely built for how college students actually study.&rdquo;</blockquote>
+            <figcaption class="quote-author">
+              <div class="avatar">PS</div>
+              <div><strong>Priya Sharma</strong><small>Engineering, Year 3</small></div>
+            </figcaption>
+          </figure>
+          <figure class="quote">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;Opening my dashboard every morning takes the guesswork out of my day. My timetable, study notes, and group project tasks are right where I left them.&rdquo;</blockquote>
+            <figcaption class="quote-author">
+              <div class="avatar">LB</div>
+              <div><strong>Liam Bennett</strong><small>Economics, Year 1</small></div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA + SIGN-UP FORM ============ -->
+    <section id="signup">
+      <div class="container">
+        <div class="cta-wrap">
+          <span class="eyebrow">Get started today</span>
+          <h2>Ready to take control of your student life?</h2>
+          <p>Join EduNest and start organising your classes, deadlines and projects in one calm space.</p>
+
+          <form id="signupForm" class="signup-form" novalidate>
+            <div class="field" id="field-name">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" />
+              <div class="err">Please enter your name.</div>
+            </div>
+            <div class="field" id="field-email">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@university.edu" autocomplete="email" />
+              <div class="err">Please enter a valid email address.</div>
+            </div>
+            <div class="field" id="field-phone">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 555 123 4567" autocomplete="tel" />
+              <div class="err">Please enter a valid phone number.</div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submitBtn">Create Your Free Account &rarr;</button>
+          </form>
+
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <p class="cta-note">No credit card required. Set up in minutes.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FEATURE PANEL (shared by all features) ============ -->
+  <div class="modal" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="panelTitle"></h3>
+        <button type="button" class="modal-close" data-act="close-panel" aria-label="Close">&times;</button>
+      </div>
+      <div id="panelBody"></div>
+      <p class="note-info" id="panelInfo"></p>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#top" class="brand">
+            <span class="brand-mark">E</span>
+            <span>EduNest</span>
+          </a>
+          <p class="footer-tag">Your space to stay on track.</p>
+          <p class="footer-about">EduNest helps students manage classes, deadlines, projects and notes in one place.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="#signup">Sign Up</a></li>
+            <li><a href="#signup">Log In</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#signup">Contact Us</a></li>
+            <li><a href="#signup">Feedback</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 EduNest. All rights reserved.</span>
+        <span>Made for students, everywhere.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================================
+    // CONFIG
+    // ============================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJPDKv1-Xvhrl0K6AZ3nsWCaeDyt55lQxLA1T4BYOKR8A5drWxH3x7YWUQV6LTIFBYLA/exec";
+
+    const $ = (id) => document.getElementById(id);
+
+    // ============================================================
+    // MOBILE MENU
+    // ============================================================
+    const menuToggle = $("menuToggle");
+    const nav = $("nav");
+    menuToggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // ============================================================
+    // DATA (saved in this browser)
+    // ============================================================
+    const DATA_KEY = "edunest_data_v2";
+    const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+    function defaultData() {
+      return { notes: [], tasks: [], grades: [], classes: [], projects: [], profile: { name: "", major: "" } };
+    }
+
+    function loadData() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(DATA_KEY));
+        return Object.assign(defaultData(), saved || {});
+      } catch (err) {
+        return defaultData();
+      }
+    }
+
+    let data = loadData();
+
+    function saveData() {
+      try {
+        localStorage.setItem(DATA_KEY, JSON.stringify(data));
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // ============================================================
+    // HELPERS
+    // ============================================================
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+
+    function todayISO() {
+      const d = new Date();
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    }
+
+    function todayIndex() { return (new Date().getDay() + 6) % 7; }
+
+    function fmtTime(t) {
+      const [h, m] = t.split(":").map(Number);
+      return (((h + 11) % 12) + 1) + ":" + pad(m) + " " + (h >= 12 ? "PM" : "AM");
+    }
+
+    function fmtDate(iso) {
+      return new Date(iso + "T00:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    }
+
+    function snippet(text, n) {
+      n = n || 70;
+      return text.length > n ? text.slice(0, n).trimEnd() + "…" : text;
+    }
+
+    function averageGrade() {
+      if (!data.grades.length) return null;
+      return data.grades.reduce((sum, g) => sum + g.grade, 0) / data.grades.length;
+    }
+
+    function emptyHint(message, key, buttonText) {
+      return '<div class="empty-hint"><span>' + message + '</span> ' +
+        '<button type="button" class="link-btn" data-open="' + key + '">' + buttonText + ' &rarr;</button></div>';
+    }
+
+    // ============================================================
+    // PANEL (shared modal for every feature)
+    // ============================================================
+    const panel = $("panel");
+    const panelTitle = $("panelTitle");
+    const panelBody = $("panelBody");
+    const panelInfo = $("panelInfo");
+
+    let currentKey = null;
+    let searchQuery = "";
+
+    function setPanelInfo(message) { panelInfo.textContent = message || ""; }
+
+    function isPanelOpen() { return panel.classList.contains("open"); }
+
+    function openPanel(key) {
+      currentKey = key;
+      setPanelInfo("");
+      renderPanel();
+      panel.classList.add("open");
+      panel.setAttribute("aria-hidden", "false");
+      const first = panelBody.querySelector("input, textarea, select");
+      if (first) first.focus();
+    }
+
+    function closePanel() {
+      panel.classList.remove("open");
+      panel.setAttribute("aria-hidden", "true");
+      currentKey = null;
+    }
+
+    function renderPanel() {
+      if (!currentKey) return;
+      const titles = {
+        notes: "My Digital Notes",
+        tasks: "Tasks & Deadlines",
+        grades: "Academic Performance",
+        timetable: "Smart Timetable",
+        projects: "Project Tracker",
+        profile: "Settings",
+        search: 'Results for "' + searchQuery + '"'
+      };
+      const renderers = {
+        notes: renderNotesPanel,
+        tasks: renderTasksPanel,
+        grades: renderGradesPanel,
+        timetable: renderTimetablePanel,
+        projects: renderProjectsPanel,
+        profile: renderProfilePanel,
+        search: renderSearchPanel
+      };
+      panelTitle.textContent = titles[currentKey];
+      renderers[currentKey]();
+    }
+
+    function emptyList(message) {
+      return '<p class="notes-empty">' + message + '</p>';
+    }
+
+    function renderNotesPanel() {
+      const items = data.notes.slice().reverse();
+      panelBody.innerHTML =
+        '<form class="panel-form" data-form="note">' +
+          '<input name="subject" maxlength="60" placeholder="Subject, e.g. CS 301" required />' +
+          '<textarea name="text" rows="4" maxlength="2000" placeholder="Write your note..." required></textarea>' +
+          '<div class="panel-form-foot"><span class="note-msg"></span>' +
+          '<button type="submit" class="btn btn-primary">Save note</button></div>' +
+        '</form>' +
+        '<div class="notes-list">' +
+          (items.length ? items.map((n) =>
+            '<div class="note-item">' +
+              '<div class="note-head"><strong>' + esc(n.subject) + '</strong><small>' + esc(n.date) + '</small>' +
+              '<button type="button" class="note-del" data-act="del-note" data-id="' + n.id + '">Delete</button></div>' +
+              '<p>' + esc(n.text) + '</p>' +
+            '</div>').join("") : emptyList("No notes yet. Add your first note above.")) +
+        '</div>';
+    }
+
+    function renderTasksPanel() {
+      const sorted = data.tasks.slice().sort((a, b) => {
+        if (a.done !== b.done) return a.done ? 1 : -1;
+        const da = a.due || "9999-12-31";
+        const db = b.due || "9999-12-31";
+        return da < db ? -1 : da > db ? 1 : 0;
+      });
+      const today = todayISO();
+      panelBody.innerHTML =
+        '<form class="panel-form" data-form="task">' +
+          '<input name="title" maxlength="100" placeholder="What do you need to do?" required />' +
+          '<input name="due" type="date" aria-label="Due date" />' +
+          '<div class="panel-form-foot"><span class="note-msg"></span>' +
+          '<button type="submit" class="btn btn-primary">Add task</button></div>' +
+        '</form>' +
+        '<div class="notes-list">' +
+          (sorted.length ? sorted.map((t) => {
+            const overdue = t.due && t.due < today && !t.done;
+            return '<div class="list-item">' +
+              '<label class="task-check"><input type="checkbox" data-act="toggle-task" data-id="' + t.id + '"' + (t.done ? " checked" : "") + ' /></label>' +
+              '<div class="grow ' + (t.done ? "done-text" : "") + '"><strong>' + esc(t.title) + '</strong>' +
+                (t.due ? '<div class="meta">Due ' + fmtDate(t.due) + (overdue ? " · overdue" : "") + '</div>' : "") +
+              '</div>' +
+              '<button type="button" class="note-del" data-act="del-task" data-id="' + t.id + '">Delete</button>' +
+            '</div>';
+          }).join("") : emptyList("No tasks yet. Add one above.")) +
+        '</div>';
+    }
+
+    function renderGradesPanel() {
+      const avg = averageGrade();
+      panelBody.innerHTML =
+        '<form class="panel-form" data-form="grade">' +
+          '<input name="subject" maxlength="60" placeholder="Subject, e.g. Algorithms" required />' +
+          '<input name="grade" type="number" min="0" max="100" step="0.1" placeholder="Grade (%)" required />' +
+          '<div class="panel-form-foot"><span class="note-msg"></span>' +
+          '<button type="submit" class="btn btn-primary">Add grade</button></div>' +
+        '</form>' +
+        '<p class="panel-sub">' + (avg === null ? "Add a grade to see your average." : "Average: " + avg.toFixed(1) + "%") + '</p>' +
+        '<div class="notes-list">' +
+          (data.grades.length ? data.grades.map((g) =>
+            '<div class="list-item">' +
+              '<div class="grow"><strong>' + esc(g.subject) + '</strong>' +
+                '<div class="bar" style="margin-top:8px"><i style="width:' + g.grade + '%"></i></div></div>' +
+              '<span class="tag">' + g.grade + '%</span>' +
+              '<button type="button" class="note-del" data-act="del-grade" data-id="' + g.id + '">Delete</button>' +
+            '</div>').join("") : emptyList("No grades yet.")) +
+        '</div>';
+    }
+
+    function renderTimetablePanel() {
+      let listHtml = "";
+      if (data.classes.length) {
+        DAYS.forEach((day) => {
+          const list = data.classes.filter((c) => c.day === day).sort((a, b) => a.time.localeCompare(b.time));
+          if (!list.length) return;
+          listHtml += '<div class="day-title">' + day + '</div>';
+          list.forEach((c) => {
+            listHtml += '<div class="list-item"><span class="tag">' + fmtTime(c.time) + '</span>' +
+              '<div class="grow"><strong>' + esc(c.subject) + '</strong></div>' +
+              '<button type="button" class="note-del" data-act="del-class" data-id="' + c.id + '">Delete</button></div>';
+          });
+        });
+      } else {
+        listHtml = emptyList("No classes yet. Add your weekly timetable above.");
+      }
+
+      panelBody.innerHTML =
+        '<form class="panel-form" data-form="class">' +
+          '<input name="subject" maxlength="60" placeholder="Class, e.g. CS 301" required />' +
+          '<select name="day" required aria-label="Day">' +
+            DAYS.map((d) => '<option value="' + d + '">' + d + '</option>').join("") +
+          '</select>' +
+          '<input name="time" type="time" required aria-label="Start time" />' +
+          '<div class="panel-form-foot"><span class="note-msg"></span>' +
+          '<button type="submit" class="btn btn-primary">Add class</button></div>' +
+        '</form>' +
+        '<div class="notes-list">' + listHtml + '</div>';
+    }
+
+    function renderProjectsPanel() {
+      panelBody.innerHTML =
+        '<form class="panel-form" data-form="project">' +
+          '<input name="name" maxlength="80" placeholder="Project name" required />' +
+          '<input name="total" type="number" min="1" max="50" value="5" placeholder="Number of milestones" required />' +
+          '<div class="panel-form-foot"><span class="note-msg"></span>' +
+          '<button type="submit" class="btn btn-primary">Add project</button></div>' +
+        '</form>' +
+        '<div class="notes-list">' +
+          (data.projects.length ? data.projects.map((p) => {
+            const pct = Math.round((p.done / p.total) * 100);
+            return '<div class="list-item">' +
+              '<div class="grow"><strong>' + esc(p.name) + '</strong>' +
+                '<div class="meta">' + p.done + ' of ' + p.total + ' milestones done</div>' +
+                '<div class="bar" style="margin-top:8px"><i style="width:' + pct + '%"></i></div></div>' +
+              '<button type="button" class="mini-btn" data-act="proj-dec" data-id="' + p.id + '" aria-label="Remove a milestone">&minus;</button>' +
+              '<button type="button" class="mini-btn" data-act="proj-inc" data-id="' + p.id + '" aria-label="Add a milestone">+</button>' +
+              '<button type="button" class="note-del" data-act="del-project" data-id="' + p.id + '">Delete</button>' +
+            '</div>';
+          }).join("") : emptyList("No projects yet. Add one above.")) +
+        '</div>';
+    }
+
+    function renderProfilePanel() {
+      panelBody.innerHTML =
+        '<form class="panel-form" data-form="profile">' +
+          '<input name="name" maxlength="60" placeholder="Your name" value="' + esc(data.profile.name) + '" required />' +
+          '<input name="major" maxlength="80" placeholder="Your major" value="' + esc(data.profile.major) + '" />' +
+          '<div class="panel-form-foot"><span class="note-msg"></span>' +
+          '<button type="submit" class="btn btn-primary">Save settings</button></div>' +
+        '</form>';
+    }
+
+    function renderSearchPanel() {
+      const q = searchQuery.toLowerCase();
+      const hits = [];
+      data.tasks.forEach((t) => {
+        if (t.title.toLowerCase().includes(q)) hits.push(["Task", t.title, t.due ? "Due " + fmtDate(t.due) : (t.done ? "Done" : "Open")]);
+      });
+      data.notes.forEach((n) => {
+        if ((n.subject + " " + n.text).toLowerCase().includes(q)) hits.push(["Note", n.subject, snippet(n.text, 80)]);
+      });
+      data.grades.forEach((g) => {
+        if (g.subject.toLowerCase().includes(q)) hits.push(["Grade", g.subject, g.grade + "%"]);
+      });
+      data.classes.forEach((c) => {
+        if (c.subject.toLowerCase().includes(q)) hits.push(["Class", c.subject, c.day + " " + fmtTime(c.time)]);
+      });
+      data.projects.forEach((p) => {
+        if (p.name.toLowerCase().includes(q)) hits.push(["Project", p.name, p.done + " of " + p.total + " milestones done"]);
+      });
+      panelBody.innerHTML = '<div class="notes-list">' +
+        (hits.length ? hits.map((h) =>
+          '<div class="list-item"><span class="tag">' + h[0] + '</span>' +
+          '<div class="grow"><strong>' + esc(h[1]) + '</strong><div class="meta">' + esc(h[2]) + '</div></div></div>'
+        ).join("") : emptyList('Nothing matches "' + esc(searchQuery) + '".')) +
+        '</div>';
+    }
+
+    // ============================================================
+    // SAVE + REFRESH
+    // ============================================================
+    function commit(message) {
+      const ok = saveData();
+      setPanelInfo(ok ? (message || "Saved in this browser.") : "Your browser blocked saving, so changes will be lost when you refresh.");
+      refreshAll();
+    }
+
+    function refreshAll() {
+      renderDashboard();
+      updateProfile();
+      renderPanel();
+    }
+
+    function formMsg(form, message) {
+      const el = form.querySelector(".note-msg");
+      if (el) el.textContent = message || "";
+    }
+
+    // ============================================================
+    // FORM SUBMISSIONS INSIDE THE PANEL
+    // ============================================================
+    function handleFeatureForm(form) {
+      const kind = form.dataset.form;
+      const fd = new FormData(form);
+      const v = (name) => String(fd.get(name) || "").trim();
+
+      if (kind === "note") {
+        const subject = v("subject");
+        const text = v("text");
+        if (!subject || !text) return formMsg(form, "Please add a subject and a note.");
+        data.notes.push({ id: uid(), subject: subject, text: text, date: new Date().toLocaleString() });
+        return commit("Note saved.");
+      }
+
+      if (kind === "task") {
+        const title = v("title");
+        if (!title) return formMsg(form, "Please enter a task.");
+        data.tasks.push({ id: uid(), title: title, due: v("due"), done: false });
+        return commit("Task added.");
+      }
+
+      if (kind === "grade") {
+        const subject = v("subject");
+        const grade = Number(fd.get("grade"));
+        if (!subject || isNaN(grade) || grade < 0 || grade > 100) return formMsg(form, "Enter a subject and a grade from 0 to 100.");
+        data.grades.push({ id: uid(), subject: subject, grade: Math.round(grade * 10) / 10 });
+        return commit("Grade added.");
+      }
+
+      if (kind === "class") {
+        const subject = v("subject");
+        const day = v("day");
+        const time = v("time");
+        if (!subject || !DAYS.includes(day) || !time) return formMsg(form, "Please add a class, day and time.");
+        data.classes.push({ id: uid(), subject: subject, day: day, time: time });
+        return commit("Class added.");
+      }
+
+      if (kind === "project") {
+        const name = v("name");
+        const total = parseInt(fd.get("total"), 10);
+        if (!name || !(total >= 1 && total <= 50)) return formMsg(form, "Enter a project name and 1 to 50 milestones.");
+        data.projects.push({ id: uid(), name: name, total: total, done: 0 });
+        return commit("Project added.");
+      }
+
+      if (kind === "profile") {
+        const name = v("name");
+        if (!name) return formMsg(form, "Please enter your name.");
+        data.profile = { name: name, major: v("major") };
+        return commit("Settings saved.");
+      }
+    }
+
+    // ============================================================
+    // ACTIONS (delete, milestones)
+    // ============================================================
+    function handleAction(act, id) {
+      if (act === "close-panel") return closePanel();
+
+      if (act === "del-note") data.notes = data.notes.filter((n) => n.id !== id);
+      else if (act === "del-task") data.tasks = data.tasks.filter((t) => t.id !== id);
+      else if (act === "del-grade") data.grades = data.grades.filter((g) => g.id !== id);
+      else if (act === "del-class") data.classes = data.classes.filter((c) => c.id !== id);
+      else if (act === "del-project") data.projects = data.projects.filter((p) => p.id !== id);
+      else if (act === "proj-inc" || act === "proj-dec") {
+        const p = data.projects.find((x) => x.id === id);
+        if (!p) return;
+        const next = p.done + (act === "proj-inc" ? 1 : -1);
+        p.done = Math.min(p.total, Math.max(0, next));
+      } else {
+        return;
+      }
+      commit("Updated.");
+    }
+
+    // ============================================================
+    // DASHBOARD (live data)
+    // ============================================================
+    function renderDashboard() {
+      const avg = averageGrade();
+      const doneTasks = data.tasks.filter((t) => t.done).length;
+      const openTasks = data.tasks.length - doneTasks;
+      const activeProjects = data.projects.filter((p) => p.done < p.total).length;
+
+      $("mAvg").textContent = avg === null ? "\u2014" : avg.toFixed(1) + "%";
+      $("mTasks").textContent = doneTasks + "/" + data.tasks.length;
+      $("mProjects").textContent = activeProjects;
+      $("mNotes").textContent = data.notes.length;
+      $("navTasks").textContent = openTasks;
+      $("navNotes").textContent = data.notes.length;
+      $("topSub").textContent = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) +
+        " \u00b7 " + openTasks + " open " + (openTasks === 1 ? "task" : "tasks");
+      $("todayLabel").textContent = new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" });
+
+      $("wGrades").innerHTML = data.grades.length
+        ? data.grades.slice(-4).map((g) =>
+            '<div class="bar-row"><div class="perf-row"><span>' + esc(g.subject) + '</span><span>' + g.grade + '%</span></div>' +
+            '<div class="bar"><i style="width:' + g.grade + '%"></i></div></div>').join("")
+        : emptyHint("No grades yet.", "grades", "Add a grade");
+
+      $("wProjects").innerHTML = data.projects.length
+        ? data.projects.slice(0, 4).map((p) => {
+            const pct = Math.round((p.done / p.total) * 100);
+            return '<div class="project clickable" data-open="projects" role="button" tabindex="0">' +
+              '<b>' + esc(p.name) + '</b><small>' + p.done + ' of ' + p.total + ' milestones done</small>' +
+              '<div class="bar" style="margin-top:10px"><i style="width:' + pct + '%"></i></div></div>';
+          }).join("")
+        : emptyHint("No projects yet.", "projects", "Add a project");
+
+      $("wNotes").innerHTML = data.notes.length
+        ? data.notes.slice(-3).reverse().map((n) =>
+            '<div class="note clickable" data-open="notes" role="button" tabindex="0">' +
+            '<small>' + esc(n.subject) + '</small><b>' + esc(snippet(n.text, 60)) + '</b><span>' + esc(n.date) + '</span></div>').join("")
+        : emptyHint("No notes yet.", "notes", "Write a note");
+
+      const todays = data.classes
+        .filter((c) => c.day === DAYS[todayIndex()])
+        .sort((a, b) => a.time.localeCompare(b.time));
+      $("wToday").innerHTML = todays.length
+        ? todays.map((c) => '<div class="slot"><time>' + fmtTime(c.time) + '</time><div><b>' + esc(c.subject) + '</b></div></div>').join("")
+        : emptyHint("No classes today.", "timetable", "Add a class");
+
+      const today = todayISO();
+      const upcoming = data.tasks
+        .filter((t) => !t.done && t.due)
+        .sort((a, b) => (a.due < b.due ? -1 : 1))
+        .slice(0, 3);
+      $("wDeadlines").innerHTML = upcoming.length
+        ? upcoming.map((t) => {
+            const overdue = t.due < today;
+            return '<div class="deadline"><div>' + esc(t.title) + '<small>' + (overdue ? "Overdue" : "Due") + '</small></div>' +
+              '<span class="tag ' + (overdue ? "warn" : "") + '">' + fmtDate(t.due) + '</span></div>';
+          }).join("")
+        : emptyHint("No upcoming deadlines.", "tasks", "Add a task with a due date");
+
+      const quick = data.tasks.filter((t) => !t.done).slice(0, 3);
+      $("wQuick").innerHTML = quick.length
+        ? quick.map((t) =>
+            '<label class="task"><span class="task-check"><input type="checkbox" data-act="toggle-task" data-id="' + t.id + '" /></span>' +
+            esc(t.title) + '</label>').join("")
+        : emptyHint("Nothing to do right now.", "tasks", "Add a task");
+    }
+
+    function initials(name) {
+      const parts = name.split(/\s+/).filter(Boolean).slice(0, 2);
+      return parts.map((w) => w[0].toUpperCase()).join("") || "S";
+    }
+
+    function updateProfile() {
+      const name = data.profile.name;
+      $("profileAvatar").textContent = initials(name || "Student");
+      $("profileName").textContent = name || "Your name";
+      $("profileMajor").textContent = data.profile.major || "Add your major";
+    }
+
+    // ============================================================
+    // GLOBAL EVENTS (one set of listeners for the whole page)
+    // ============================================================
+    document.addEventListener("click", (e) => {
+      if (e.target === panel) return closePanel();
+
+      const opener = e.target.closest("[data-open]");
+      if (opener) {
+        const key = opener.dataset.open;
+        if (key === "dashboard") {
+          closePanel();
+          $("dashboard").scrollIntoView({ behavior: "smooth" });
+        } else {
+          openPanel(key);
+        }
+        return;
+      }
+
+      const actEl = e.target.closest("[data-act]");
+      if (actEl && actEl.dataset.act !== "toggle-task") {
+        handleAction(actEl.dataset.act, actEl.dataset.id);
+      }
+    });
+
+    document.addEventListener("change", (e) => {
+      if (e.target.dataset && e.target.dataset.act === "toggle-task") {
+        const task = data.tasks.find((t) => t.id === e.target.dataset.id);
+        if (task) {
+          task.done = e.target.checked;
+          commit("Task updated.");
+        }
+      }
+    });
+
+    document.addEventListener("submit", (e) => {
+      const form = e.target.closest("[data-form]");
+      if (!form) return;
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      handleFeatureForm(form);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isPanelOpen()) {
+        closePanel();
+        return;
+      }
+      const target = e.target;
+      if ((e.key === "Enter" || e.key === " ") && target.matches && target.matches('[role="button"][data-open]')) {
+        e.preventDefault();
+        target.click();
+      }
+    });
+
+    $("globalSearch").addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const q = e.target.value.trim();
+      if (!q) return;
+      searchQuery = q;
+      openPanel("search");
+    });
+
+    // ============================================================
+    // SIGN-UP FORM (sends name, email, phone to Google Sheets)
+    // ============================================================
+    const signupForm = $("signupForm");
+    const submitBtn = $("submitBtn");
+    const formStatus = $("formStatus");
+    const fields = {
+      name: $("name"),
+      email: $("email"),
+      phone: $("phone")
+    };
+
+    function setFieldError(key, isInvalid) {
+      $("field-" + key).classList.toggle("invalid", isInvalid);
+    }
+
+    function validateSignup() {
+      const name = fields.name.value.trim();
+      const email = fields.email.value.trim();
+      const phone = fields.phone.value.trim();
+
+      const nameOk = name.length > 0;
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const phoneOk = /^[+]?[0-9\s\-()]{7,20}$/.test(phone);
+
+      setFieldError("name", !nameOk);
+      setFieldError("email", !emailOk);
+      setFieldError("phone", !phoneOk);
+
+      return nameOk && emailOk && phoneOk;
+    }
+
+    function setLoading(isLoading) {
+      submitBtn.disabled = isLoading;
+      submitBtn.textContent = isLoading ? "Submitting..." : "Create Your Free Account \u2192";
+    }
+
+    function showSuccess() {
+      setLoading(false);
+      formStatus.className = "form-status ok";
+      formStatus.textContent = "Thanks! You're on the list. We'll be in touch soon.";
+      signupForm.reset();
+    }
+
+    function showError() {
+      setLoading(false);
+      formStatus.className = "form-status bad";
+      formStatus.textContent = "Something went wrong. Please check your connection and try again.";
+    }
+
+    signupForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formStatus.className = "form-status";
+      formStatus.textContent = "";
+
+      if (!validateSignup()) {
+        formStatus.className = "form-status bad";
+        formStatus.textContent = "Please fix the highlighted fields.";
+        return;
+      }
+
+      const name = fields.name.value.trim();
+      const email = fields.email.value.trim();
+      const phone = fields.phone.value.trim();
+
+      const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+
+      setLoading(true);
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => showError());
+    });
+
+    // ============================================================
+    // START
+    // ============================================================
+    updateProfile();
+    renderDashboard();
+  </script>
+</body>
+</html>
